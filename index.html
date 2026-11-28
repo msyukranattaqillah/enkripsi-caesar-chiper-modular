@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar Cipher Modular</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-shape s1"></div>
+  <div class="bg-shape s2"></div>
+
+  <header class="hero">
+    <span class="badge">Matematika Diskrit • Aritmetika Modulo</span>
+    <h1>Caesar Cipher <span>Modular</span></h1>
+    <p>Enkripsi dan dekripsi nama lengkap serta tanggal lahir menggunakan pergeseran modulo.</p>
+  </header>
+
+  <main class="layout">
+    <!-- INPUT -->
+    <section class="card" aria-labelledby="t-input">
+      <h2 id="t-input"><span class="num">1</span> Masukkan Data</h2>
+
+      <div class="mode" role="group" aria-label="Pilih mode">
+        <button type="button" id="btnEnc" class="mode-btn active" aria-pressed="true">🔒 Enkripsi</button>
+        <button type="button" id="btnDec" class="mode-btn" aria-pressed="false">🔓 Dekripsi</button>
+      </div>
+
+      <div class="field">
+        <label for="key">Kunci (k) <small>pergeseran 1–25</small></label>
+        <div class="key-row">
+          <button type="button" class="step" id="keyMinus" aria-label="Kurangi kunci">−</button>
+          <input type="range" id="keyRange" min="1" max="25" value="3" aria-label="Geser kunci">
+          <button type="button" class="step" id="keyPlus" aria-label="Tambah kunci">+</button>
+          <input type="number" id="key" min="1" max="25" value="3" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="name" id="lblName">Nama lengkap</label>
+        <input type="text" id="name" maxlength="60" placeholder="Contoh: Budi Santoso" autocomplete="off" spellcheck="false">
+        <p class="hint">Huruf A–Z digeser, spasi dan tanda baca dibiarkan.</p>
+      </div>
+
+      <div class="field">
+        <label for="date" id="lblDate">Tanggal lahir</label>
+        <input type="text" id="date" maxlength="10" placeholder="dd-mm-yyyy" inputmode="numeric" autocomplete="off">
+        <p class="hint" id="dateHint">Format: dd-mm-yyyy (tanda “-” terisi otomatis).</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnExample">✨ Isi Contoh</button>
+        <button type="button" class="btn ghost" id="btnClear">Hapus</button>
+      </div>
+    </section>
+
+    <!-- HASIL -->
+    <section class="card" aria-labelledby="t-result">
+      <h2 id="t-result"><span class="num">2</span> <span id="resultTitle">Hasil Enkripsi</span></h2>
+
+      <div class="result-block">
+        <div class="result-label">Nama <span id="tagName">terenkripsi</span></div>
+        <div class="result-row">
+          <div class="result empty" id="outName" aria-live="polite">—</div>
+          <button type="button" class="copy" data-copy="outName" aria-label="Salin nama">Salin</button>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <div class="result-label">Tanggal lahir <span id="tagDate">terenkripsi</span></div>
+        <div class="result-row">
+          <div class="result empty" id="outDate" aria-live="polite">—</div>
+          <button type="button" class="copy" data-copy="outDate" aria-label="Salin tanggal">Salin</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn accent" id="btnSwap" disabled>🔁 Pakai hasil ini untuk <span id="swapTo">dekripsi</span></button>
+      <p class="hint">Cara cepat membuktikan bahwa dekripsi mengembalikan data awal.</p>
+    </section>
+
+    <!-- RUMUS -->
+    <section class="card wide formula" aria-labelledby="t-formula">
+      <h2 id="t-formula"><span class="num">3</span> Rumus yang Dipakai</h2>
+      <div class="formula-grid">
+        <div class="formula-box">
+          <div class="f-title">Huruf (modulo 26)</div>
+          <div class="f-math" id="fLetter"></div>
+          <div class="f-note">A=0, B=1, …, Z=25</div>
+        </div>
+        <div class="formula-box">
+          <div class="f-title">Angka (modulo 10)</div>
+          <div class="f-math" id="fDigit"></div>
+          <div class="f-note" id="fDigitNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH -->
+    <section class="card wide" aria-labelledby="t-steps">
+      <h2 id="t-steps"><span class="num">4</span> Langkah Perhitungan</h2>
+
+      <details open>
+        <summary>Nama</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Karakter</th><th>Jenis</th><th>x</th><th>Perhitungan</th><th>Hasil</th></tr></thead>
+            <tbody id="stepsName"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>Tanggal lahir</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Karakter</th><th>Jenis</th><th>x</th><th>Perhitungan</th><th>Hasil</th></tr></thead>
+            <tbody id="stepsDate"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>Dibuat untuk tugas projek Matematika Diskrit • Caesar Cipher dengan aritmetika modulo</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
